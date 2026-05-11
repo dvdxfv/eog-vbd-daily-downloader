@@ -1,0 +1,38 @@
+# --- 数据与运行产物（不上传）---
+vbd_daily/
+*.csv
+*.csv.gz
+*.csv.gz.part
+*.csv.part
+*.part
+
+# 缓存、清单、日志（可能含路径或运行痕迹）
+.scratch/
+*.tsv
+download_pause_log_*.txt
+*.log
+
+# 本地对账报告（含文件名列表，与本地目录强相关）
+download_quality_report.json
+csv_integrity_report.json
+
+# 环境变量与密钥（勿提交真实 .env；保留仓库内 .env.example 作模板）
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 系统与 IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
