@@ -239,3 +239,40 @@ python download_vbd.py
 
 - **不要将真实账号密码提交到公开 Git 仓库**；请使用环境变量或私密配置，并定期轮换密码。
 - 控制并发与频率，遵守目标站点的使用政策与学术伦理。
+
+---
+
+## 附录 G：推送到 GitHub（本机无 `gh` 时用网页 + Git）
+
+推送前建议再确认**不会**把数据带进远程：
+
+```powershell
+cd <本仓库根目录>
+git ls-files
+```
+
+应只看到脚本、`README.md`、`requirements.txt`、`.gitignore`、`.env.example`、`jietu/*.png`，**不应**出现 `vbd_daily/`、`.scratch/`、`*.json` 报告等。
+
+在 GitHub 网页上：**New repository** → 填仓库名（例如 `eog-vbd-daily-downloader`）→ 选 **Public** → **不要**勾选 “Add a README” / “Add .gitignore”（保持空仓库），创建。
+
+在本机执行（把 `YOUR_USER` 与 `YOUR_REPO` 换成你的账号与仓库名）：
+
+```powershell
+cd <本仓库根目录>
+git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+git push -u origin main
+```
+
+若远程建库时带了 README 导致拒绝推送，可先 `git pull origin main --rebase` 再 `git push`，或改用空库重建。
+
+**提交作者**：本仓库已用仅作用于该目录的 `git config user.name` / `user.email` 完成首次提交。若要与 GitHub 主页展示一致，可在该目录执行：
+
+```powershell
+git config user.name "你的显示名"
+git config user.email "你的邮箱或 GitHub noreply 地址"
+git commit --amend --reset-author --no-edit
+```
+
+再 `git push`（若已推送过，需 `git push --force-with-lease`，请谨慎）。
+
+可选安装 [GitHub CLI](https://cli.github.com/) 后，可用 `gh auth login` 与 `gh repo create` 一条龙创建并推送。
