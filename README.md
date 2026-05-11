@@ -253,15 +253,19 @@ git ls-files
 
 应只看到脚本、`README.md`、`requirements.txt`、`.gitignore`、`.env.example`、`jietu/*.png`，**不应**出现 `vbd_daily/`、`.scratch/`、`*.json` 报告等。
 
-在 GitHub 网页上：**New repository** → 填仓库名（例如 `eog-vbd-daily-downloader`）→ 选 **Public** → **不要**勾选 “Add a README” / “Add .gitignore”（保持空仓库），创建。
+在 GitHub 网页上：**New repository** → 仓库名建议直接用 **`eog-vbd-daily-downloader`**（与下文命令一致，省得改两处）→ 选 **Public** → **不要**勾选 “Add a README” / “Add .gitignore”（保持空仓库），创建。
 
-在本机执行（把 `YOUR_USER` 与 `YOUR_REPO` 换成你的账号与仓库名）：
+**说明**：`git push` 会把 `main` 上**已经 commit 过的全部文件**推到 GitHub，其中**已经包含**本仓库里的 `README.md`、`jietu/` 截图、脚本等，**没有**「单独再传 README」这一步；远程看到的 README 就是本地这份。
+
+在本机只需把下面命令里的 **`YOUR_GITHUB_USERNAME`** 换成你的 GitHub 用户名（仓库名保持 `eog-vbd-daily-downloader` 不变，且须与网页上新建的仓库名一致）：
 
 ```powershell
 cd <本仓库根目录>
-git remote add origin https://github.com/YOUR_USER/YOUR_REPO.git
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/eog-vbd-daily-downloader.git
 git push -u origin main
 ```
+
+若曾执行过 `git remote add` 填错地址，可先：`git remote remove origin`，再重新 `add`。
 
 若远程建库时带了 README 导致拒绝推送，可先 `git pull origin main --rebase` 再 `git push`，或改用空库重建。
 
