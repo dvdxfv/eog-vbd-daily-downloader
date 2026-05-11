@@ -242,41 +242,50 @@ python download_vbd.py
 
 ---
 
-## 附录 G：推送到 GitHub（本机无 `gh` 时用网页 + Git）
+## 附录 G：用 GitHub CLI（`gh`）建库并推送
 
-推送前建议再确认**不会**把数据带进远程：
+### G.1 终端里找不到 `gh`
+
+安装 [GitHub CLI](https://cli.github.com/) 后请**新开一个 PowerShell**，或先用完整路径调用（常见安装位置）：
 
 ```powershell
-cd <本仓库根目录>
-git ls-files
+& "$env:ProgramFiles\GitHub CLI\gh.exe" --version
 ```
 
-应只看到脚本、`README.md`、`requirements.txt`、`.gitignore`、`.env.example`、`jietu/*.png`，**不应**出现 `vbd_daily/`、`.scratch/`、`*.json` 报告等。
+若可执行，可把 `C:\Program Files\GitHub CLI` 加入用户 **PATH**，之后直接输入 `gh` 即可。
 
-在 GitHub 网页上：**New repository** → 仓库名建议直接用 **`eog-vbd-daily-downloader`**（与下文命令一致，省得改两处）→ 选 **Public** → **不要**勾选 “Add a README” / “Add .gitignore”（保持空仓库），创建。
+### G.2 首次登录（每台电脑一般只需一次）
 
-**说明**：`git push` 会把 `main` 上**已经 commit 过的全部文件**推到 GitHub，其中**已经包含**本仓库里的 `README.md`、`jietu/` 截图、脚本等，**没有**「单独再传 README」这一步；远程看到的 README 就是本地这份。
+```powershell
+gh auth login
+```
 
-在本机只需把下面命令里的 **`YOUR_GITHUB_USERNAME`** 换成你的 GitHub 用户名（仓库名保持 `eog-vbd-daily-downloader` 不变，且须与网页上新建的仓库名一致）：
+按提示选择：`GitHub.com` → `HTTPS` → 用**浏览器**完成授权（或粘贴个人 access token）。完成后执行 `gh auth status` 应显示已登录。
+
+### G.3 在本仓库根目录一键创建远程并推送
+
+在已 `git commit` 过的项目根目录执行（仓库名与之前文档建议一致：`eog-vbd-daily-downloader`）：
 
 ```powershell
 cd <本仓库根目录>
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/eog-vbd-daily-downloader.git
+# 若曾经加过错位的 origin，先删掉再建：
+# git remote remove origin
+gh repo create eog-vbd-daily-downloader --public --source=. --remote=origin --push
+```
+
+该命令会：在 GitHub 上创建**公开空仓库**（同名不存在时）、添加 `origin`、并把当前分支（含 `README.md`、`jietu/` 等已提交内容）推上去。
+
+若提示仓库名已被占用，换一个名字即可，例如：
+
+```powershell
+gh repo create eog-vbd-daily-downloader-2 --public --source=. --remote=origin --push
+```
+
+### G.4 仍想用手动 `git remote` + `push`
+
+见历史版本说明：在 GitHub 网页创建空库 `eog-vbd-daily-downloader` 后：
+
+```powershell
+git remote add origin https://github.com/<你的用户名>/eog-vbd-daily-downloader.git
 git push -u origin main
 ```
-
-若曾执行过 `git remote add` 填错地址，可先：`git remote remove origin`，再重新 `add`。
-
-若远程建库时带了 README 导致拒绝推送，可先 `git pull origin main --rebase` 再 `git push`，或改用空库重建。
-
-**提交作者**：本仓库已用仅作用于该目录的 `git config user.name` / `user.email` 完成首次提交。若要与 GitHub 主页展示一致，可在该目录执行：
-
-```powershell
-git config user.name "你的显示名"
-git config user.email "你的邮箱或 GitHub noreply 地址"
-git commit --amend --reset-author --no-edit
-```
-
-再 `git push`（若已推送过，需 `git push --force-with-lease`，请谨慎）。
-
-可选安装 [GitHub CLI](https://cli.github.com/) 后，可用 `gh auth login` 与 `gh repo create` 一条龙创建并推送。
