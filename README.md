@@ -259,31 +259,3 @@ gh auth login
 ```
 
 按提示选择：`GitHub.com` → `HTTPS` → 用**浏览器**完成授权（或粘贴个人 access token）。完成后执行 `gh auth status` 应显示已登录。
-
-### G.3 在本仓库根目录一键创建远程并推送
-
-在已 `git commit` 过的项目根目录执行（仓库名与之前文档建议一致：`eog-vbd-daily-downloader`）：
-
-```powershell
-cd <本仓库根目录>
-# 若曾经加过错位的 origin，先删掉再建：
-# git remote remove origin
-gh repo create eog-vbd-daily-downloader --public --source=. --remote=origin --push
-```
-
-该命令会：在 GitHub 上创建**公开空仓库**（同名不存在时）、添加 `origin`、并把当前分支（含 `README.md`、`jietu/` 等已提交内容）推上去。
-
-若提示仓库名已被占用，换一个名字即可，例如：
-
-```powershell
-gh repo create eog-vbd-daily-downloader-2 --public --source=. --remote=origin --push
-```
-
-### G.4 仍想用手动 `git remote` + `push`
-
-见历史版本说明：在 GitHub 网页创建空库 `eog-vbd-daily-downloader` 后：
-
-```powershell
-git remote add origin https://github.com/<你的用户名>/eog-vbd-daily-downloader.git
-git push -u origin main
-```
