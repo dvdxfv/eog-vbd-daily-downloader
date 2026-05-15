@@ -87,8 +87,6 @@ CLI 体验: tqdm 进度条（若已安装）
 
 ## 8. Demo
 
-截图统一放在 [`jietu/`](jietu/)，文件名已改为**仅含字母、数字与连字符**（并去掉原文件名前的**前导空格**——该空格会导致路径错误、图片无法加载）。一般 Markdown 预览均可正常渲染。若 Obsidian 中仍不显示，请确认本文件与 `jietu` 文件夹的相对位置未变，或改用 Wikilink：`![[jietu/01-payne-eog-homepage.png]]` 等。Windows 资源管理器里「类型」可能把 `.csv` 显示成 Excel/工作表，**以文件扩展名为准**。
-
 ### 1. Payne Institute 上的 EOG 首页与注册提示
 
 数据托管在科罗拉多矿业学院 **Earth Observation Group (EOG)**；页面提示需**免费注册账号**后才能下载，对应脚本必须先完成登录再访问目录与文件。
